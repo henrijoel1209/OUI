@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Réponses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffe0e9 0%, #fff5f7 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.2);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #c44569;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ffe0e9;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .error {
+            color: #ff4757;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .responses-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .responses-table th,
+        .responses-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ffe0e9;
+        }
+
+        .responses-table th {
+            background: #fff5f7;
+            color: #c44569;
+            font-weight: 700;
+        }
+
+        .responses-table tr:hover {
+            background: #fff5f7;
+        }
+
+        .response-yes {
+            color: #2ecc71;
+            font-weight: 700;
+        }
+
+        .response-no {
+            color: #ff4757;
+            font-weight: 700;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .logout-btn {
+            background: #ff4757;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .responses-table {
+                font-size: 14px;
+            }
+
+            .responses-table th,
+            .responses-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🔐 Admin - Réponses</h1>
+            
+            <!-- Formulaire de connexion -->
+            <div id="login-section" class="login-form">
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" placeholder="Entrez le mot de passe">
+                </div>
+                <button class="btn" onclick="login()">Se connecter</button>
+                <div id="error" class="error hidden"></div>
+            </div>
+
+            <!-- Section des réponses -->
+            <div id="responses-section" class="hidden">
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-responses">0</div>
+                        <div class="stat-label">Total réponses</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="yes-responses">0</div>
+                        <div class="stat-label">Ont dit OUI 💖</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avg-attempts">0</div>
+                        <div class="stat-label">Moyenne tentatives NON</div>
+                    </div>
+                </div>
+
+                <table class="responses-table">
+                    <thead>
+                        <tr>
+                            <th>Prénom</th>
+                            <th>Réponse</th>
+                            <th>Tentatives NON</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="responses-body">
+                    </tbody>
+                </table>
+
+                <button class="btn logout-btn" onclick="logout()">Se déconnecter</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function login() {
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error');
+
+            try {
+                const response = await fetch('/.netlify/functions/admin', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    document.getElementById('login-section').classList.add('hidden');
+                    document.getElementById('responses-section').classList.remove('hidden');
+                    displayResponses(data.responses);
+                } else {
+                    errorDiv.textContent = 'Mot de passe incorrect';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Erreur de connexion';
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        function displayResponses(responses) {
+            const tbody = document.getElementById('responses-body');
+            tbody.innerHTML = '';
+
+            let yesCount = 0;
+            let totalAttempts = 0;
+
+            responses.forEach(r => {
+                const row = document.createElement('tr');
+                const responseClass = r.reponse === 'oui' ? 'response-yes' : 'response-no';
+                const responseText = r.reponse === 'oui' ? 'OUI 💖' : 'NON 💔';
+                const date = new Date(r.created_at).toLocaleString('fr-FR');
+
+                row.innerHTML = `
+                    <td>${r.prenom}</td>
+                    <td class="${responseClass}">${responseText}</td>
+                    <td>${r.tentatives_non}</td>
+                    <td>${date}</td>
+                `;
+                tbody.appendChild(row);
+
+                if (r.reponse === 'oui') {
+                    yesCount++;
+                    totalAttempts += r.tentatives_non;
+                }
+            });
+
+            // Stats
+            document.getElementById('total-responses').textContent = responses.length;
+            document.getElementById('yes-responses').textContent = yesCount;
+            document.getElementById('avg-attempts').textContent = yesCount > 0 
+                ? (totalAttempts / yesCount).toFixed(1) 
+                : '0';
+        }
+
+        function logout() {
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('responses-section').classList.add('hidden');
+            document.getElementById('password').value = '';
+            document.getElementById('error').classList.add('hidden');
+        }
+
+        // Permettre la connexion avec Entrée
+        document.getElementById('password').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>

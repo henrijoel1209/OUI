@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une petite question pour toi... 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cœurs flottants en arrière-plan -->
+    <div class="hearts-background">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <div class="container">
+        <!-- Écran 1: Accueil -->
+        <div id="screen-home" class="screen active">
+            <div class="card">
+                <h1 class="title">Une petite question pour toi...</h1>
+                <p class="subtitle">✨ Pour <span id="girl-name">ma chérie</span> ✨</p>
+                <button id="btn-start" class="btn btn-primary">Commencer 💖</button>
+            </div>
+        </div>
+
+        <!-- Écran 2: Message 1 -->
+        <div id="screen-message-1" class="screen">
+            <div class="card">
+                <p class="message-text" id="message-1"></p>
+                <button class="btn btn-continue" data-next="screen-message-2">Continuer →</button>
+            </div>
+        </div>
+
+        <!-- Écran 3: Message 2 -->
+        <div id="screen-message-2" class="screen">
+            <div class="card">
+                <p class="message-text" id="message-2"></p>
+                <button class="btn btn-continue" data-next="screen-message-3">Continuer →</button>
+            </div>
+        </div>
+
+        <!-- Écran 4: Message 3 -->
+        <div id="screen-message-3" class="screen">
+            <div class="card">
+                <p class="message-text" id="message-3"></p>
+                <button class="btn btn-continue" data-next="screen-quiz-intro">Continuer →</button>
+            </div>
+        </div>
+
+        <!-- Écran 5: Intro Quiz -->
+        <div id="screen-quiz-intro" class="screen">
+            <div class="card">
+                <h2 class="quiz-title">Petit Quiz sur Nous 💕</h2>
+                <p class="quiz-subtitle">Teste ta mémoire de notre histoire...</p>
+                <div class="quiz-icon">🧠</div>
+                <button id="btn-start-quiz" class="btn btn-primary">Commencer le Quiz</button>
+            </div>
+        </div>
+
+        <!-- Écran 6: Quiz -->
+        <div id="screen-quiz" class="screen">
+            <div class="card card-quiz">
+                <div class="quiz-progress">
+                    <span id="quiz-progress-text">Question 1/3</span>
+                    <div class="progress-bar">
+                        <div id="quiz-progress-bar" class="progress-fill"></div>
+                    </div>
+                </div>
+                <h3 class="quiz-question" id="quiz-question-text"></h3>
+                <div class="quiz-options" id="quiz-options"></div>
+            </div>
+        </div>
+
+        <!-- Écran 7: Quiz Résultat -->
+        <div id="screen-quiz-result" class="screen">
+            <div class="card">
+                <h2 class="quiz-result-title" id="quiz-result-title">Super ! 🎉</h2>
+                <p class="quiz-result-score" id="quiz-result-score"></p>
+                <p class="quiz-result-message" id="quiz-result-message"></p>
+                <button class="btn btn-continue" data-next="screen-question">Continuer →</button>
+            </div>
+        </div>
+
+        <!-- Écran 8: Question finale -->
+        <div id="screen-question" class="screen">
+            <div class="card card-question">
+                <h2 class="question-title">Veux-tu être ma petite amie ?</h2>
+                <p class="question-subtitle">Pour toujours... 💕</p>
+                <div class="buttons-container">
+                    <button id="btn-yes" class="btn btn-yes">OUI 💖</button>
+                    <button id="btn-no" class="btn btn-no">NON</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran 6: Célébration -->
+        <div id="screen-celebration" class="screen">
+            <div class="card card-celebration">
+                <h2 class="celebration-title">Elle a dit OUI ! 💖</h2>
+                <p class="celebration-subtitle">Tu me rends le plus heureux des hommes !</p>
+                <div class="heart-big">💕</div>
+                <p class="celebration-text">Je t'aime de tout mon cœur</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas pour les confettis -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "love-proposal-app",
+  "version": "1.0.0",
+  "description": "Application romantique de demande en couple",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["love", "proposal", "romantic"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  }
+}

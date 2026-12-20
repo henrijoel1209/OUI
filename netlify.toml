@@ -1,0 +1,41 @@
+[build]
+  # Répertoire à publier (contient index.html, styles.css, app.js)
+  publish = "public"
+  # Commande de build (optionnel, car pas de build process ici)
+  command = ""
+
+# Configuration des fonctions Netlify
+[functions]
+  # Répertoire contenant les fonctions
+  directory = "netlify/functions"
+
+# Redirections et règles de routing
+[[redirects]]
+  # Rediriger toutes les requêtes vers index.html (SPA-like behavior)
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  # Force la redirection sauf pour les fichiers statiques
+  force = false
+
+# Exclure la page admin de la redirection
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+# Headers pour la sécurité
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Configuration des variables d'environnement (optionnel, peut aussi être fait dans le dashboard Netlify)
+# [context.production.environment]
+#   SUPABASE_URL = "your_supabase_url"
+#   SUPABASE_ANON_KEY = "your_supabase_anon_key"
+#   SUPABASE_SERVICE_ROLE_KEY = "your_supabase_service_role_key"
+#   ADMIN_PASSWORD = "your_admin_password"

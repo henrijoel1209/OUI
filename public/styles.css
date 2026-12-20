@@ -1,0 +1,535 @@
+/* ====================
+   VARIABLES & RESET
+   ==================== */
+:root {
+    --primary-pink: #ff6b9d;
+    --secondary-pink: #ff8fb3;
+    --light-pink: #ffe0e9;
+    --cream: #fff5f7;
+    --white: #ffffff;
+    --dark-red: #c44569;
+    --gradient-1: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+    --gradient-2: linear-gradient(135deg, #ffe0e9 0%, #fff5f7 100%);
+    --shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+    --shadow-soft: 0 5px 20px rgba(255, 107, 157, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--gradient-2);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ====================
+   CŒURS FLOTTANTS
+   ==================== */
+.hearts-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatHeart 15s infinite ease-in-out;
+    opacity: 0.3;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; font-size: 25px; }
+.heart:nth-child(2) { left: 20%; animation-delay: 2s; font-size: 18px; }
+.heart:nth-child(3) { left: 30%; animation-delay: 4s; font-size: 30px; }
+.heart:nth-child(4) { left: 40%; animation-delay: 1s; font-size: 22px; }
+.heart:nth-child(5) { left: 50%; animation-delay: 3s; font-size: 28px; }
+.heart:nth-child(6) { left: 60%; animation-delay: 5s; font-size: 20px; }
+.heart:nth-child(7) { left: 70%; animation-delay: 2.5s; font-size: 24px; }
+.heart:nth-child(8) { left: 80%; animation-delay: 1.5s; font-size: 26px; }
+.heart:nth-child(9) { left: 90%; animation-delay: 3.5s; font-size: 19px; }
+.heart:nth-child(10) { left: 95%; animation-delay: 0.5s; font-size: 23px; }
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ====================
+   CONTAINER & SCREENS
+   ==================== */
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 500px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ====================
+   CARDS
+   ==================== */
+.card {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.1) 0%, transparent 70%);
+    animation: shimmer 8s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.card-question {
+    padding: 50px 30px;
+    position: relative;
+}
+
+.card-celebration {
+    background: var(--gradient-1);
+    color: var(--white);
+}
+
+.card-celebration::before {
+    display: none;
+}
+
+/* ====================
+   TYPOGRAPHY
+   ==================== */
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--dark-red);
+    margin-bottom: 10px;
+    animation: titleBounce 2s infinite ease-in-out;
+}
+
+@keyframes titleBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--primary-pink);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+#girl-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: var(--dark-red);
+}
+
+.message-text {
+    font-size: 1.3rem;
+    color: var(--dark-red);
+    line-height: 1.8;
+    margin-bottom: 30px;
+    min-height: 100px;
+}
+
+.question-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: var(--dark-red);
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.question-subtitle {
+    font-size: 1.1rem;
+    color: var(--primary-pink);
+    margin-bottom: 40px;
+}
+
+.celebration-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: celebrationBounce 0.6s ease-out;
+}
+
+@keyframes celebrationBounce {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.celebration-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.heart-big {
+    font-size: 5rem;
+    margin: 20px 0;
+    animation: heartBeat 1s infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+}
+
+.celebration-text {
+    font-size: 1.3rem;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* ====================
+   BUTTONS
+   ==================== */
+.btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: var(--gradient-1);
+    color: var(--white);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.btn-continue {
+    background: var(--light-pink);
+    color: var(--dark-red);
+    margin-top: 20px;
+}
+
+.btn-continue:hover {
+    background: var(--secondary-pink);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.buttons-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn-yes {
+    background: var(--gradient-1);
+    color: var(--white);
+    min-width: 120px;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow);
+}
+
+.btn-no {
+    background: var(--light-pink);
+    color: var(--dark-red);
+    min-width: 120px;
+    transition: all 0.1s ease;
+}
+
+.btn-no:hover {
+    background: var(--secondary-pink);
+}
+
+/* ====================
+   CANVAS CONFETTI
+   ==================== */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ====================
+   QUIZ STYLES
+   ==================== */
+.quiz-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: var(--dark-red);
+    margin-bottom: 15px;
+}
+
+.quiz-subtitle {
+    font-size: 1.1rem;
+    color: var(--primary-pink);
+    margin-bottom: 20px;
+}
+
+.quiz-icon {
+    font-size: 4rem;
+    margin: 20px 0;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.card-quiz {
+    padding: 40px 25px;
+}
+
+.quiz-progress {
+    margin-bottom: 25px;
+}
+
+#quiz-progress-text {
+    font-size: 0.9rem;
+    color: var(--primary-pink);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--light-pink);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-1);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.quiz-question {
+    font-size: 1.3rem;
+    color: var(--dark-red);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option {
+    background: var(--light-pink);
+    color: var(--dark-red);
+    padding: 15px 20px;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.quiz-option:hover {
+    background: var(--secondary-pink);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+.quiz-option.correct {
+    background: #2ecc71;
+    color: white;
+    border-color: #27ae60;
+}
+
+.quiz-option.wrong {
+    background: #ff4757;
+    color: white;
+    border-color: #c0392b;
+}
+
+.quiz-result-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--dark-red);
+    margin-bottom: 15px;
+}
+
+.quiz-result-score {
+    font-size: 1.5rem;
+    color: var(--primary-pink);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.quiz-result-message {
+    font-size: 1.1rem;
+    color: var(--dark-red);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* ====================
+   RESPONSIVE
+   ==================== */
+@media (max-width: 600px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .question-title {
+        font-size: 2.2rem;
+    }
+
+    .celebration-title {
+        font-size: 2.5rem;
+    }
+
+    .quiz-title {
+        font-size: 1.8rem;
+    }
+
+    .quiz-result-title {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .card-quiz {
+        padding: 30px 15px;
+    }
+
+    .message-text {
+        font-size: 1.1rem;
+    }
+
+    .quiz-question {
+        font-size: 1.1rem;
+    }
+
+    .quiz-option {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+
+    .buttons-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-yes,
+    .btn-no {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 400px) {
+    .card {
+        padding: 25px 15px;
+    }
+
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .question-title {
+        font-size: 1.8rem;
+    }
+
+    .quiz-title {
+        font-size: 1.5rem;
+    }
+}
